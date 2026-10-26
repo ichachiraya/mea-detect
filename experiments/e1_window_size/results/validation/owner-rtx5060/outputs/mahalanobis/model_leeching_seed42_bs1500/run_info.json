@@ -1,0 +1,17 @@
+{
+  "machine": "owner-rtx5060",
+  "hostname": "DESKTOP-2QVFT4C",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.7",
+  "torch": "2.14.1+cu132",
+  "torch_cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "repo_commit": "147f3a0da487d71ebbb3a4a3fb61005025de792e",
+  "third_party_commit": "af9420da12a03bf321a2218870a68f7b38f5787c",
+  "third_party_clean": true,
+  "method": "Mahalanobis",
+  "dataset": "model_leeching",
+  "seed": 42,
+  "batch_size": 1500,
+  "stamped_at": "2026-10-26T19:15:39+00:00"
+}

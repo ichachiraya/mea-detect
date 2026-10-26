@@ -1,0 +1,1 @@
+method,dataset,seed,batch_size,embedding_model,query_prefix,mmd_reference_repeats,mmd_null_samples,benign_fpr,5pct_tpr,10pct_tpr,25pct_tpr,50pct_tpr,100pct_tpr,avg_tpr,balanced_acc,output_dir,metadata_path,log_file,status
