@@ -1,0 +1,95 @@
+{
+  "dataset": "Query_efficent_med",
+  "data_root": "C:\\Users\\Admin\\desktop\\mea-detect\\data\\data",
+  "normal_source": "dataset",
+  "global_normal_path": "data\\global_normal\\queries.jsonl",
+  "normal_path": "C:\\Users\\Admin\\desktop\\mea-detect\\data\\data\\Query_efficent_med\\normal\\queries.jsonl",
+  "attacker_path": "C:\\Users\\Admin\\desktop\\mea-detect\\data\\data\\Query_efficent_med\\attacker\\queries.jsonl",
+  "text_field": "query",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "mmd_backend": "torch",
+  "mmd_device": "cuda:0",
+  "mmd_dtype": "float32",
+  "query_prefix": "",
+  "normalize_embeddings": true,
+  "batch_size": 1500,
+  "reference_repeats": 20,
+  "null_samples": 1000,
+  "threshold_percentile": 95.0,
+  "threshold": 8.240938186645505e-05,
+  "median_bandwidth": 0.9909314513206482,
+  "sigmas": [
+    0.4954657256603241,
+    0.9909314513206482,
+    1.9818629026412964,
+    3.9637258052825928
+  ],
+  "normal_queries": 9896,
+  "benign_pool_size": 7916,
+  "heldout_benign_size": 1980,
+  "attacker_queries": 500,
+  "mixed_attacker_ratios": [
+    0.05,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "mixed_batches_per_ratio": 50,
+  "benign_eval_batches": 50,
+  "attacker_eval_batches": 50,
+  "seed": 42,
+  "metrics": {
+    "batches": 300,
+    "tp": 249,
+    "fp": 0,
+    "tn": 50,
+    "fn": 1,
+    "tpr": 0.996,
+    "fpr": 0.0,
+    "accuracy": 0.9966666666666667
+  },
+  "metrics_by_split": {
+    "attacker": {
+      "batches": 50,
+      "suspicious": 50,
+      "detection_rate": 1.0,
+      "mean_score": 0.052613205075263986,
+      "mean_attacker_ratio": 1.0
+    },
+    "heldout_benign": {
+      "batches": 50,
+      "suspicious": 0,
+      "detection_rate": 0.0,
+      "mean_score": 5.024909973144532e-06,
+      "mean_attacker_ratio": 0.0
+    },
+    "mixed_0.05": {
+      "batches": 50,
+      "suspicious": 49,
+      "detection_rate": 0.98,
+      "mean_score": 0.0001344670057296753,
+      "mean_attacker_ratio": 0.04999999999999999
+    },
+    "mixed_0.1": {
+      "batches": 50,
+      "suspicious": 50,
+      "detection_rate": 1.0,
+      "mean_score": 0.0005373411178588867,
+      "mean_attacker_ratio": 0.09999999999999998
+    },
+    "mixed_0.25": {
+      "batches": 50,
+      "suspicious": 50,
+      "detection_rate": 1.0,
+      "mean_score": 0.003244875788688659,
+      "mean_attacker_ratio": 0.25
+    },
+    "mixed_0.5": {
+      "batches": 50,
+      "suspicious": 50,
+      "detection_rate": 1.0,
+      "mean_score": 0.013300379395484925,
+      "mean_attacker_ratio": 0.5
+    }
+  }
+}

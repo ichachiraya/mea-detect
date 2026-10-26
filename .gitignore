@@ -28,3 +28,14 @@ dist/
 *.onnx
 *.bin
 models/
+
+# Embedding caches (.npy). The E1 cache lives in data/cache/ (ignored above); this also
+# catches caches written anywhere else.
+*.npy
+
+# E1 per-window scores, raw logs and intermediate row files stay local; they are shared as a
+# tarball (see experiments/e1_window_size/README.md). Summary CSVs, metadata.json and
+# run_info.json are small and are committed.
+experiments/e1_window_size/results/**/batch_scores.csv
+experiments/e1_window_size/results/**/logs/
+experiments/e1_window_size/results/**/rows/
