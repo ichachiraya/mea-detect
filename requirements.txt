@@ -1,0 +1,8 @@
+# Minimal dependencies for project scaffolding (M1).
+# More dependencies are added per task (E*, S*) as they are needed.
+
+# Build backend for `pip install -e .` (installs src/meadetect as a package)
+setuptools>=64
+
+# Provides the `hf` CLI used by scripts/download_data.sh
+huggingface_hub>=0.34

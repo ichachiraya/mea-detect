@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meadetect"
+version = "0.1.0"
+description = "Runtime detection of LLM model extraction attacks inside an LLM gateway"
+readme = "README.md"
+requires-python = ">=3.10"
+# Runtime dependencies are added here per task (e.g. the sentence encoder for S4).
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
