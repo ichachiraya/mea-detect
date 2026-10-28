@@ -1,0 +1,88 @@
+{
+  "windows_compared": 300,
+  "stored_windows_not_replayed": 0,
+  "stored_threshold": 6.776452064514155e-05,
+  "replay_threshold": 6.776452064514155e-05,
+  "threshold_abs_diff": 0.0,
+  "stored_median_bandwidth": 1.1178842782974243,
+  "replay_median_bandwidth": 1.1178842782974243,
+  "splits": {
+    "heldout_benign": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 0,
+      "replay_flagged": 0,
+      "stored_rate_pct": 0.0,
+      "replay_rate_pct": 0.0
+    },
+    "attacker": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.05": {
+      "windows": 50,
+      "max_abs_diff": 5.6988000869751e-05,
+      "mean_abs_diff": 1.8365621566772462e-05,
+      "p_value_mismatches": 19,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.1": {
+      "windows": 50,
+      "max_abs_diff": 0.00015007257461547847,
+      "mean_abs_diff": 4.3579220771789546e-05,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.25": {
+      "windows": 50,
+      "max_abs_diff": 0.00037556290626525844,
+      "mean_abs_diff": 0.0001405611038208008,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.5": {
+      "windows": 50,
+      "max_abs_diff": 0.001220405101776123,
+      "mean_abs_diff": 0.0003800761699676514,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    }
+  },
+  "max_abs_diff": 0.001220405101776123,
+  "decisions_identical": true,
+  "rates_identical": true,
+  "passed": false,
+  "control": "B_skip_mixed_permutation",
+  "run": "model_leeching_seed42_bs1500",
+  "replay_seed": 42,
+  "own_embedding_cache_file_exists": true,
+  "temp_replay_file": "C:\\Users\\Admin\\AppData\\Local\\Temp\\e1b_negctl_vxg6m9vl\\control_B_skip_mixed_permutation_model_leeching_seed42_bs1500.npz",
+  "seconds": 24.7,
+  "matches_expected": true
+}

@@ -1,0 +1,118 @@
+dataset,method,flag,value,reference
+ME_BERT_boolq_random,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_random,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_random,L1,FPR mean > 5%,8.0,5.0
+ME_BERT_boolq_random,L1,FPR seed 42 > 5%,24.0,5.0
+ME_BERT_boolq_random,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_random,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_wiki,L1,TPR5 within 10 pp of MMD,0.6666666666666666,4.0
+ME_BERT_boolq_wiki,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_wiki,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_wiki,L1,FPR mean > 5%,8.0,5.0
+ME_BERT_boolq_wiki,L1,FPR seed 42 > 5%,24.0,5.0
+ME_BERT_boolq_wiki,L2,TPR5 within 10 pp of MMD,0.0,4.0
+ME_BERT_boolq_wiki,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_boolq_wiki,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L1,TPR5 within 10 pp of MMD,59.333333333333336,65.33333333333333
+ME_BERT_mnli_random,L1,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L1,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L2,TPR5 within 10 pp of MMD,99.33333333333333,65.33333333333333
+ME_BERT_mnli_random,L2,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L2,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_random,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L1,TPR5 within 10 pp of MMD,7.333333333333333,11.333333333333334
+ME_BERT_mnli_wiki,L1,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L2,TPR5 within 10 pp of MMD,12.0,11.333333333333334
+ME_BERT_mnli_wiki,L2,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_mnli_wiki,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_random,L1,TPR25 within 10 pp of MMD,93.33333333333333,100.0
+ME_BERT_squad_random,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_random,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_random,L2,TPR50 within 10 pp of MMD,92.0,100.0
+ME_BERT_squad_random,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_wiki,L1,TPR5 within 10 pp of MMD,1.3333333333333333,4.0
+ME_BERT_squad_wiki,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_wiki,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_squad_wiki,L2,TPR5 within 10 pp of MMD,1.3333333333333333,4.0
+ME_BERT_squad_wiki,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L1,TPR5 within 10 pp of MMD,86.66666666666667,88.0
+ME_BERT_sst2_random,L1,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L1,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L2,TPR5 within 10 pp of MMD,100.0,88.0
+ME_BERT_sst2_random,L2,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L2,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_random,L2,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L1,TPR5 within 10 pp of MMD,69.33333333333333,52.666666666666664
+ME_BERT_sst2_wiki,L1,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L1,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L1,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L1,TPR100 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L2,TPR5 within 10 pp of MMD,88.66666666666667,52.666666666666664
+ME_BERT_sst2_wiki,L2,TPR10 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L2,TPR25 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L2,TPR50 within 10 pp of MMD,100.0,100.0
+ME_BERT_sst2_wiki,L2,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L1,TPR5 within 10 pp of MMD,46.666666666666664,28.0
+Meaeq_AGNEWS,L1,TPR10 within 10 pp of MMD,100.0,99.33333333333333
+Meaeq_AGNEWS,L1,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L1,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L1,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L1,FPR seed 20 > 5%,10.0,5.0
+Meaeq_AGNEWS,L2,TPR5 within 10 pp of MMD,61.333333333333336,28.0
+Meaeq_AGNEWS,L2,TPR10 within 10 pp of MMD,100.0,99.33333333333333
+Meaeq_AGNEWS,L2,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L2,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_AGNEWS,L2,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L1,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L1,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L1,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L2,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L2,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L2,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_HATESPEECH,L2,FPR seed 1 > 5%,8.0,5.0
+Meaeq_IMDB,L1,TPR5 within 10 pp of MMD,94.0,100.0
+Meaeq_IMDB,L1,TPR10 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L1,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L1,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L1,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L2,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L2,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_IMDB,L2,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L1,TPR10 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L1,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L1,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L1,TPR100 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L2,TPR5 within 10 pp of MMD,100.0,94.66666666666667
+Meaeq_SST-2,L2,TPR10 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L2,TPR25 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L2,TPR50 within 10 pp of MMD,100.0,100.0
+Meaeq_SST-2,L2,TPR100 within 10 pp of MMD,100.0,100.0
+Query_efficent_med,L1,TPR25 within 10 pp of MMD,100.0,100.0
+Query_efficent_med,L1,TPR50 within 10 pp of MMD,100.0,100.0
+Query_efficent_med,L1,TPR100 within 10 pp of MMD,100.0,100.0
+Query_efficent_med,L1,FPR seed 1 > 5%,6.0,5.0
+Query_efficent_med,L2,TPR50 within 10 pp of MMD,100.0,100.0
+Query_efficent_med,L2,TPR100 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,TPR5 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,TPR10 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,TPR25 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,TPR50 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,TPR100 within 10 pp of MMD,100.0,100.0
+model_leeching,L1,FPR mean > 5%,15.333333333333334,5.0
+model_leeching,L1,FPR seed 1 > 5%,46.0,5.0
+model_leeching,L2,TPR5 within 10 pp of MMD,100.0,100.0
+model_leeching,L2,TPR10 within 10 pp of MMD,100.0,100.0
+model_leeching,L2,TPR25 within 10 pp of MMD,100.0,100.0
+model_leeching,L2,TPR50 within 10 pp of MMD,100.0,100.0
+model_leeching,L2,TPR100 within 10 pp of MMD,100.0,100.0
+model_leeching,L2,FPR mean > 5%,22.0,5.0
+model_leeching,L2,FPR seed 1 > 5%,62.0,5.0

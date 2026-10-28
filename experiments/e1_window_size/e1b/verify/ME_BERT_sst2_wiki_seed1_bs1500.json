@@ -1,0 +1,91 @@
+{
+  "windows_compared": 300,
+  "stored_windows_not_replayed": 0,
+  "stored_threshold": 7.809400558471679e-05,
+  "replay_threshold": 7.809400558471679e-05,
+  "threshold_abs_diff": 0.0,
+  "stored_median_bandwidth": 1.0068464279174805,
+  "replay_median_bandwidth": 1.0068464279174805,
+  "splits": {
+    "heldout_benign": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 0,
+      "replay_flagged": 0,
+      "stored_rate_pct": 0.0,
+      "replay_rate_pct": 0.0
+    },
+    "attacker": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.05": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 30,
+      "replay_flagged": 30,
+      "stored_rate_pct": 60.0,
+      "replay_rate_pct": 60.0
+    },
+    "mixed_0.1": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.25": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.5": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    }
+  },
+  "max_abs_diff": 0.0,
+  "decisions_identical": true,
+  "rates_identical": true,
+  "passed": true,
+  "run": "ME_BERT_sst2_wiki_seed1_bs1500",
+  "dataset": "ME_BERT_sst2_wiki",
+  "seed": 1,
+  "batch_size": 1500,
+  "embedding_cache_file": "data/cache/e1/mmd/9c7ae92fed19b2cdee392cfe.npy",
+  "device": "cuda",
+  "dtype": "float32",
+  "paper_run_device": "cuda:0",
+  "replay_seconds": 5.8,
+  "total_seconds": 25.6
+}

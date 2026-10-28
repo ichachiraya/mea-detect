@@ -1,0 +1,81 @@
+{
+  "run": "Query_efficent_med_seed20_bs1500",
+  "dataset": "Query_efficent_med",
+  "seed": 20,
+  "batch_size": 1500,
+  "dtype": "float32",
+  "replacement": {
+    "attacker_part": [
+      "attacker",
+      "mixed_0.5"
+    ],
+    "benign_part": [],
+    "references": [],
+    "null_not_disjoint": false
+  },
+  "methods": {
+    "L1": {
+      "statistic": "mmd",
+      "threshold": 0.0007411718368530262,
+      "median_bandwidth": 520.0,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 10
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    },
+    "L2": {
+      "statistic": "mean_diff",
+      "threshold": 293.6621765136718,
+      "median_bandwidth": null,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 33
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    }
+  },
+  "seconds": 17.6
+}

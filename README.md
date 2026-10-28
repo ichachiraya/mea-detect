@@ -95,6 +95,8 @@ Files land in `data/data/<dataset>/{normal,attacker}/queries.jsonl`.
   [arXiv:2606.05725](https://arxiv.org/abs/2606.05725)
 - Original code: [LabRAI/mmd-llm-mea-detection](https://github.com/LabRAI/mmd-llm-mea-detection)
   (MIT License, Copyright (c) 2026 Shuze Liu, Qianwen Guo, and Yushun Dong). It is included
-  unchanged as a submodule in `third_party/`.
+  unchanged as a submodule in `third_party/`. The MMD functions in
+  `experiments/e1_window_size/e1b/mmd_copy.py` are copied from its
+  `MMD_detection/mmd_detector_gpu.py` and keep the MIT notice.
 - Dataset: [ShuzeLiu11/mmd-llm-mea-detection-data](https://huggingface.co/datasets/ShuzeLiu11/mmd-llm-mea-detection-data)
   on Hugging Face. Please respect the original dataset licenses.

@@ -1,0 +1,29 @@
+{
+  "default_check": {
+    "exit_code": 0,
+    "passed": true,
+    "max_abs_diff": 0.0,
+    "threshold_abs_diff": 0.0,
+    "decisions_identical": true,
+    "replay_identical_to_stage1_file": true,
+    "seconds": 47.3,
+    "command": "python experiments/e1_window_size/e1b/verify.py --runs model_leeching:42 --out-dir experiments/e1_window_size/e1b/negative_controls/default_check --replay-dir <temp folder>"
+  },
+  "temp_folder": "C:\\Users\\Admin\\AppData\\Local\\Temp\\e1b_negctl_vxg6m9vl",
+  "temp_files_written": [
+    "control_A_wrong_seed_model_leeching_seed42_bs1500.npz",
+    "control_B_skip_mixed_permutation_model_leeching_seed42_bs1500.npz",
+    "model_leeching_seed42_bs1500.npz"
+  ],
+  "temp_folder_exists_after": false,
+  "stage1_replay_file": "experiments/e1_window_size/e1b/replay/model_leeching_seed42_bs1500.npz",
+  "stage1_replay_file_before": {
+    "sha256": "5875d9075226eb635648506188e10e74402b9d62224cf2c79f141c68af5fe707",
+    "mtime_ns": 1793125135522667100
+  },
+  "stage1_replay_file_after": {
+    "sha256": "5875d9075226eb635648506188e10e74402b9d62224cf2c79f141c68af5fe707",
+    "mtime_ns": 1793125135522667100
+  },
+  "total_seconds": 98.2
+}

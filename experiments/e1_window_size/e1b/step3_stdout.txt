@@ -1,0 +1,5 @@
+model_leeching_seed42_bs1500             windows 300  max|diff| 0.000e+00  thr diff 0.000e+00  decisions identical True  PASS  (25.1 s)
+
+real	0m36.696s
+user	0m0.000s
+sys	0m0.015s

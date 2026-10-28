@@ -1,0 +1,78 @@
+{
+  "run": "Meaeq_HATESPEECH_seed20_bs1500",
+  "dataset": "Meaeq_HATESPEECH",
+  "seed": 20,
+  "batch_size": 1500,
+  "dtype": "float32",
+  "replacement": {
+    "attacker_part": [],
+    "benign_part": [],
+    "references": [],
+    "null_not_disjoint": false
+  },
+  "methods": {
+    "L1": {
+      "statistic": "mmd",
+      "threshold": 0.0006817638874053953,
+      "median_bandwidth": 52.0,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 2
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 22
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 46
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    },
+    "L2": {
+      "statistic": "mean_diff",
+      "threshold": 4.985702133178708,
+      "median_bandwidth": null,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 4
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 28
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    }
+  },
+  "seconds": 17.5
+}

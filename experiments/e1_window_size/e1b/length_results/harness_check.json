@@ -1,0 +1,14 @@
+{
+  "run": "model_leeching_seed42_bs1500",
+  "windows_compared": 300,
+  "stored_windows": 300,
+  "max_abs_diff": 0.0,
+  "decision_mismatches": 0,
+  "stored_threshold": 6.776452064514155e-05,
+  "harness_threshold": 6.776452064514155e-05,
+  "threshold_abs_diff": 0.0,
+  "stored_median_bandwidth": 1.1178842782974243,
+  "harness_median_bandwidth": 1.1178842782974243,
+  "embedding_cache_file": "data/cache/e1/mmd/de7f5b69455636c3987b8154.npy",
+  "exact": true
+}

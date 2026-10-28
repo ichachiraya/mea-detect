@@ -1,0 +1,91 @@
+{
+  "windows_compared": 300,
+  "stored_windows_not_replayed": 0,
+  "stored_threshold": 6.998181343078613e-05,
+  "replay_threshold": 6.998181343078613e-05,
+  "threshold_abs_diff": 0.0,
+  "stored_median_bandwidth": 1.1182277202606201,
+  "replay_median_bandwidth": 1.1182277202606201,
+  "splits": {
+    "heldout_benign": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 0,
+      "replay_flagged": 0,
+      "stored_rate_pct": 0.0,
+      "replay_rate_pct": 0.0
+    },
+    "attacker": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.05": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.1": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.25": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    },
+    "mixed_0.5": {
+      "windows": 50,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "p_value_mismatches": 0,
+      "decision_mismatches": 0,
+      "stored_flagged": 50,
+      "replay_flagged": 50,
+      "stored_rate_pct": 100.0,
+      "replay_rate_pct": 100.0
+    }
+  },
+  "max_abs_diff": 0.0,
+  "decisions_identical": true,
+  "rates_identical": true,
+  "passed": true,
+  "run": "model_leeching_seed20_bs1500",
+  "dataset": "model_leeching",
+  "seed": 20,
+  "batch_size": 1500,
+  "embedding_cache_file": "data/cache/e1/mmd/56e6d33a4cfb46dc673c2101.npy",
+  "device": "cuda",
+  "dtype": "float32",
+  "paper_run_device": "cuda:0",
+  "replay_seconds": 4.6,
+  "total_seconds": 24.0
+}

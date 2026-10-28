@@ -1,0 +1,78 @@
+{
+  "run": "Meaeq_AGNEWS_seed42_bs1500",
+  "dataset": "Meaeq_AGNEWS",
+  "seed": 42,
+  "batch_size": 1500,
+  "dtype": "float32",
+  "replacement": {
+    "attacker_part": [],
+    "benign_part": [],
+    "references": [],
+    "null_not_disjoint": false
+  },
+  "methods": {
+    "L1": {
+      "statistic": "mmd",
+      "threshold": 0.000707823038101196,
+      "median_bandwidth": 47.0,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 20
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    },
+    "L2": {
+      "statistic": "mean_diff",
+      "threshold": 4.502423858642575,
+      "median_bandwidth": null,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 41
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    }
+  },
+  "seconds": 17.2
+}

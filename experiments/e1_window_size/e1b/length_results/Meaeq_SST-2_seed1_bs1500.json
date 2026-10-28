@@ -1,0 +1,78 @@
+{
+  "run": "Meaeq_SST-2_seed1_bs1500",
+  "dataset": "Meaeq_SST-2",
+  "seed": 1,
+  "batch_size": 1500,
+  "dtype": "float32",
+  "replacement": {
+    "attacker_part": [],
+    "benign_part": [],
+    "references": [],
+    "null_not_disjoint": false
+  },
+  "methods": {
+    "L1": {
+      "statistic": "mmd",
+      "threshold": 0.00073469877243042,
+      "median_bandwidth": 33.0,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 38
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    },
+    "L2": {
+      "statistic": "mean_diff",
+      "threshold": 3.186930465698241,
+      "median_bandwidth": null,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    }
+  },
+  "seconds": 17.4
+}

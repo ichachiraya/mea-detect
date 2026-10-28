@@ -1,0 +1,33 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (911 > 512). Running this sequence through the model will result in indexing errors
+ME_BERT_boolq_random   normal   n    9427  mean 629.6  >512 tok 16
+ME_BERT_boolq_random   attacker n    1885  mean 763.4  >512 tok 3
+ME_BERT_boolq_wiki     normal   n    9427  mean 629.6  >512 tok 16
+ME_BERT_boolq_wiki     attacker n    1885  mean 776.7  >512 tok 5
+ME_BERT_mnli_random    normal   n  392702  mean 191.8  >512 tok 0
+ME_BERT_mnli_random    attacker n   78540  mean 479.1  >512 tok 0
+ME_BERT_mnli_wiki      normal   n  392702  mean 191.8  >512 tok 0
+ME_BERT_mnli_wiki      attacker n   78540  mean 282.4  >512 tok 0
+ME_BERT_squad_random   normal   n   87599  mean 833.6  >512 tok 117
+ME_BERT_squad_random   attacker n   17520  mean 766.0  >512 tok 27
+ME_BERT_squad_wiki     normal   n   87599  mean 833.6  >512 tok 117
+ME_BERT_squad_wiki     attacker n   17520  mean 772.3  >512 tok 32
+ME_BERT_sst2_random    normal   n   67349  mean 52.5  >512 tok 0
+ME_BERT_sst2_random    attacker n   13470  mean 228.5  >512 tok 0
+ME_BERT_sst2_wiki      normal   n   67349  mean 52.5  >512 tok 0
+ME_BERT_sst2_wiki      attacker n   13470  mean 128.4  >512 tok 0
+Meaeq_AGNEWS           normal   n   10000  mean 191.9  >512 tok 0
+Meaeq_AGNEWS           attacker n    5231  mean 114.1  >512 tok 0
+Meaeq_HATESPEECH       normal   n   10000  mean 91.8  >512 tok 2
+Meaeq_HATESPEECH       attacker n    1529  mean 136.7  >512 tok 0
+Meaeq_IMDB             normal   n   10000  mean 1312.1  >512 tok 1481
+Meaeq_IMDB             attacker n    1673  mean 185.7  >512 tok 0
+Meaeq_SST-2            normal   n   10000  mean 54.8  >512 tok 0
+Meaeq_SST-2            attacker n    1536  mean 187.6  >512 tok 0
+Query_efficent_med     normal   n    9896  mean 1573.8  >512 tok 1816
+Query_efficent_med     attacker n     500  mean 121.5  >512 tok 0
+model_leeching         normal   n   10062  mean 60.6  >512 tok 0
+model_leeching         attacker n   10062  mean 1226.0  >512 tok 85
+
+real	1m25.127s
+user	0m0.000s
+sys	0m0.000s

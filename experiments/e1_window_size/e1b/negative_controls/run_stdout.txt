@@ -1,0 +1,20 @@
+control A_wrong_seed                 matches expected: True
+  heldout_benign  windows 50  max|diff| 1.092e-04  mean|diff| 3.879e-05  decision mismatches 1
+  attacker        windows 50  max|diff| 2.785e-03  mean|diff| 8.110e-04  decision mismatches 0
+  mixed_0.05      windows 50  max|diff| 1.191e-04  mean|diff| 5.601e-05  decision mismatches 0
+  mixed_0.1       windows 50  max|diff| 2.077e-04  mean|diff| 7.268e-05  decision mismatches 0
+  mixed_0.25      windows 50  max|diff| 4.242e-04  mean|diff| 1.422e-04  decision mismatches 0
+  mixed_0.5       windows 50  max|diff| 1.084e-03  mean|diff| 3.212e-04  decision mismatches 0
+control B_skip_mixed_permutation     matches expected: True
+  heldout_benign  windows 50  max|diff| 0.000e+00  mean|diff| 0.000e+00  decision mismatches 0
+  attacker        windows 50  max|diff| 0.000e+00  mean|diff| 0.000e+00  decision mismatches 0
+  mixed_0.05      windows 50  max|diff| 5.699e-05  mean|diff| 1.837e-05  decision mismatches 0
+  mixed_0.1       windows 50  max|diff| 1.501e-04  mean|diff| 4.358e-05  decision mismatches 0
+  mixed_0.25      windows 50  max|diff| 3.756e-04  mean|diff| 1.406e-04  decision mismatches 0
+  mixed_0.5       windows 50  max|diff| 1.220e-03  mean|diff| 3.801e-04  decision mismatches 0
+default verify: passed True  max|diff| 0.000e+00  replay identical to stage 1 file True
+temp folder deleted: True  stage 1 replay file unchanged: True
+
+real	1m41.041s
+user	0m0.031s
+sys	0m0.000s

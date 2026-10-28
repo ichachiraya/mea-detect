@@ -1,0 +1,78 @@
+{
+  "run": "ME_BERT_boolq_wiki_seed1_bs1500",
+  "dataset": "ME_BERT_boolq_wiki",
+  "seed": 1,
+  "batch_size": 1500,
+  "dtype": "float32",
+  "replacement": {
+    "attacker_part": [],
+    "benign_part": [],
+    "references": [],
+    "null_not_disjoint": false
+  },
+  "methods": {
+    "L1": {
+      "statistic": "mmd",
+      "threshold": 0.0007239878177642817,
+      "median_bandwidth": 254.0,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 1
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 46
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    },
+    "L2": {
+      "statistic": "mean_diff",
+      "threshold": 22.684518432617182,
+      "median_bandwidth": null,
+      "splits": {
+        "heldout_benign": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "attacker": {
+          "windows": 50,
+          "flagged": 50
+        },
+        "mixed_0.05": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.1": {
+          "windows": 50,
+          "flagged": 0
+        },
+        "mixed_0.25": {
+          "windows": 50,
+          "flagged": 45
+        },
+        "mixed_0.5": {
+          "windows": 50,
+          "flagged": 50
+        }
+      }
+    }
+  },
+  "seconds": 20.1
+}
