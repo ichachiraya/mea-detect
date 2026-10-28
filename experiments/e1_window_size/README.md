@@ -19,6 +19,17 @@ scripts here only choose datasets, batch sizes and seeds, and send outputs to `r
 | `compare_step0.py` | Step 0 summary vs the authors' stored runs and the paper (`results/step0_*.csv`). |
 | `check_validation.py`, `write_run_info.py`, `lib.sh` | Helpers used by the scripts above. |
 | `paper_appendixF_mmd_mahalanobis.csv` | Paper Appendix F (mean ± std over 3 seeds). Do not edit. |
+| `summarize_e1.py` | Writes `results/e1_summary.csv` and the readable conclusion `E1_CONCLUSION.md`. |
+
+## E1b (`e1b/`)
+
+Replays the paper's random windows exactly and tests a query-length baseline on them (window 1500).
+Code is at the top of `e1b/`; every output is in `e1b/results/` (`verify/`, `negative_controls/`,
+`length_results/`, `length_*.csv`, `logs/`; `replay/` is gitignored). The readable conclusion is
+`e1b/E1B_CONCLUSION.md` (written by `e1b/summarize_e1b.py`); the fact-only reports are in `reports/`.
+
+The 2026-10-28 E1b reports were written before outputs moved to `e1b/results/`, so the paths they
+cite (e.g. `e1b/verify/`, `e1b/length_summary.csv`) now live under `e1b/results/`.
 
 ## Running E1 on another machine
 

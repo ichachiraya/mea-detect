@@ -29,15 +29,15 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feature_swap import score_all  # noqa: E402
 from replay import SPLIT_NAMES  # noqa: E402
-from verify import DATA, E1B, RUNS, load_embeddings, load_texts  # noqa: E402
+from verify import DATA, E1B, RES, RUNS, load_embeddings, load_texts  # noqa: E402
 
 BS = 1500
 DEVICE = "cuda"
-OUT = E1B / "length_results"
-REPLAY = E1B / "replay"
-SUMMARY_CSV = E1B / "length_summary.csv"
-FLAGS_CSV = E1B / "length_flags.csv"
-STATS_CSV = E1B / "length_stats.csv"
+OUT = RES / "length_results"
+REPLAY = RES / "replay"
+SUMMARY_CSV = RES / "length_summary.csv"
+FLAGS_CSV = RES / "length_flags.csv"
+STATS_CSV = RES / "length_stats.csv"
 METRICS = {"FPR": "heldout_benign", "TPR5": "mixed_0.05", "TPR10": "mixed_0.1",
            "TPR25": "mixed_0.25", "TPR50": "mixed_0.5", "TPR100": "attacker"}
 STATISTICS = {"L1": "mmd", "L2": "mean_diff"}

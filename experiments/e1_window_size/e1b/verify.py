@@ -1,15 +1,15 @@
 """E1b stage 1: check that the replayed windows are the paper's windows.
 
 For each (dataset, seed, batch size) MMD run in experiments/e1_window_size/results/outputs/mmd/:
-  1. replay the RNG (replay.py) and save the indices to e1b/replay/<run>.npz;
+  1. replay the RNG (replay.py) and save the indices to e1b/results/replay/<run>.npz;
   2. load the cached embeddings. The cache file name is a hash of the texts in shuffled order,
      so finding the file already proves that the two shuffles were replayed correctly;
   3. recompute bandwidth, null distribution, threshold and every window score with the
      paper's own MMD maths (mmd_copy.py) on the same device and dtype as the paper run;
   4. compare with that run's metadata.json and batch_scores.csv.
 
-Outputs: e1b/verify/<run>.json (per-run numbers), e1b/verify/<run>_windows.csv (per window),
-e1b/verify/summary.csv (one row per run).
+Outputs: e1b/results/verify/<run>.json (per-run numbers), e1b/results/verify/<run>_windows.csv (per window),
+e1b/results/verify/summary.csv (one row per run).
 
 Usage (repo root):
   python experiments/e1_window_size/e1b/verify.py --runs model_leeching:42
@@ -34,6 +34,7 @@ from replay import SPLIT_NAMES, read_jsonl_queries, replay  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 E1B = ROOT / "experiments" / "e1_window_size" / "e1b"
+RES = E1B / "results"  # all E1b outputs; code stays in e1b/
 RUNS = ROOT / "experiments" / "e1_window_size" / "results" / "outputs" / "mmd"
 DATA = ROOT / "data" / "data"
 CACHE = ROOT / "data" / "cache" / "e1" / "mmd"
@@ -180,8 +181,8 @@ def main() -> int:
     p.add_argument("--all", action="store_true", help="every MMD run with batch_scores.csv at --batch-size")
     p.add_argument("--batch-size", type=int, default=1500)
     p.add_argument("--device", default="cuda")
-    p.add_argument("--out-dir", type=Path, default=E1B / "verify")
-    p.add_argument("--replay-dir", type=Path, default=E1B / "replay")
+    p.add_argument("--out-dir", type=Path, default=RES / "verify")
+    p.add_argument("--replay-dir", type=Path, default=RES / "replay")
     args = p.parse_args()
     DEVICE = args.device
     targets = [(d, int(s)) for d, s in (r.rsplit(":", 1) for r in args.runs)]

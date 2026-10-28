@@ -10,7 +10,7 @@ verify.py's own recompute()/compare() a deliberately wrong replay and expect lar
   Default check - run verify.py unchanged on the same run; it must still give diff 0.
 
 Control replays are written to a temporary folder, read back from it, and deleted.
-e1b/replay/ is never written. Results go to e1b/negative_controls/.
+e1b/results/replay/ is never written. Results go to e1b/results/negative_controls/.
 Usage (repo root): python experiments/e1_window_size/e1b/negative_controls.py
 """
 
@@ -29,12 +29,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mmd_copy import cache_key  # noqa: E402
 from replay import replay  # noqa: E402
-from verify import (CACHE, E1B, EMBEDDING_MODEL, NORMALIZE, PREFIX, RUNS, SCORE_TOL,  # noqa: E402
+from verify import (CACHE, E1B, RES, EMBEDDING_MODEL, NORMALIZE, PREFIX, RUNS, SCORE_TOL,  # noqa: E402
                     compare, load_embeddings, load_texts, recompute)
 
 DATASET, SEED, BS, WRONG_SEED = "model_leeching", 42, 1500, 43
 RUN = f"{DATASET}_seed{SEED}_bs{BS}"
-OUT = E1B / "negative_controls"
+OUT = RES / "negative_controls"
 MIXED = ["mixed_0.05", "mixed_0.1", "mixed_0.25", "mixed_0.5"]
 
 
@@ -98,20 +98,20 @@ def default_check(tmp: Path) -> dict:
     proc = subprocess.run(cmd, capture_output=True, text=True)
     (OUT / "default_check_stdout.txt").write_text(proc.stdout + proc.stderr, encoding="utf-8")
     result = json.loads((out_dir / f"{RUN}.json").read_text(encoding="utf-8"))
-    with np.load(tmp / f"{RUN}.npz") as new, np.load(E1B / "replay" / f"{RUN}.npz") as old:
+    with np.load(tmp / f"{RUN}.npz") as new, np.load(RES / "replay" / f"{RUN}.npz") as old:
         same = set(new.files) == set(old.files) and all(np.array_equal(new[k], old[k]) for k in new.files)
     return {"exit_code": proc.returncode, "passed": result["passed"], "max_abs_diff": result["max_abs_diff"],
             "threshold_abs_diff": result["threshold_abs_diff"], "decisions_identical": result["decisions_identical"],
             "replay_identical_to_stage1_file": same, "seconds": round(time.perf_counter() - t0, 1),
             "command": " ".join(["python", "experiments/e1_window_size/e1b/verify.py", "--runs", f"{DATASET}:{SEED}",
-                                 "--out-dir", "experiments/e1_window_size/e1b/negative_controls/default_check",
+                                 "--out-dir", "experiments/e1_window_size/e1b/results/negative_controls/default_check",
                                  "--replay-dir", "<temp folder>"])}
 
 
 def main() -> None:
     t_start = time.perf_counter()
     OUT.mkdir(parents=True, exist_ok=True)
-    stage1_file = E1B / "replay" / f"{RUN}.npz"
+    stage1_file = RES / "replay" / f"{RUN}.npz"
     before = {"sha256": sha256(stage1_file), "mtime_ns": stage1_file.stat().st_mtime_ns}
 
     meta = json.loads((RUNS / RUN / "metadata.json").read_text(encoding="utf-8"))
@@ -136,7 +136,7 @@ def main() -> None:
         (OUT / f"control_{r['control']}.json").write_text(json.dumps(r, indent=2), encoding="utf-8")
     summary = {"default_check": d, "temp_folder": tmp_name, "temp_files_written": tmp_files,
                "temp_folder_exists_after": Path(tmp_name).exists(),
-               "stage1_replay_file": f"experiments/e1_window_size/e1b/replay/{RUN}.npz",
+               "stage1_replay_file": f"experiments/e1_window_size/e1b/results/replay/{RUN}.npz",
                "stage1_replay_file_before": before, "stage1_replay_file_after": after,
                "total_seconds": round(time.perf_counter() - t_start, 1)}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

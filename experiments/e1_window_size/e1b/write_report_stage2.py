@@ -1,7 +1,7 @@
 """Write the E1b stage 2 (length baseline) report from the files written by run_length.py.
 
-Every number comes from e1b/length_results/*, e1b/length_summary.csv, e1b/length_flags.csv or
-e1b/length_stats.csv. Usage (repo root):
+Every number comes from e1b/results/length_results/*, e1b/results/length_summary.csv, e1b/results/length_flags.csv or
+e1b/results/length_stats.csv. Usage (repo root):
   python experiments/e1_window_size/e1b/write_report_stage2.py --machine owner-rtx5060
 """
 
@@ -14,9 +14,9 @@ import json
 import re
 from pathlib import Path
 
-from write_report import E1, E1B, ROOT, md_table, stamp
+from write_report import E1, E1B, RES, ROOT, md_table, stamp
 
-OUT = E1B / "length_results"
+OUT = RES / "length_results"
 METRICS = ["FPR", "TPR5", "TPR10", "TPR25", "TPR50", "TPR100"]
 
 
@@ -46,9 +46,9 @@ def main() -> None:
     args = p.parse_args()
     h = json.loads((OUT / "harness_check.json").read_text(encoding="utf-8"))
     infos = [json.loads(q.read_text(encoding="utf-8")) for q in sorted(OUT.glob("*_bs1500.json"))]
-    summary = read_csv(E1B / "length_summary.csv")
-    flags = read_csv(E1B / "length_flags.csv")
-    stats = read_csv(E1B / "length_stats.csv")
+    summary = read_csv(RES / "length_summary.csv")
+    flags = read_csv(RES / "length_flags.csv")
+    stats = read_csv(RES / "length_stats.csv")
     seeds = sorted({i["seed"] for i in infos})
     datasets = sorted({i["dataset"] for i in infos})
 
@@ -130,7 +130,7 @@ From the repo root, in Git Bash, in this order:
 
 | Field | Value |
 |---|---|
-| Windows | verified replay files `experiments/e1_window_size/e1b/replay/*_bs1500.npz` (read only) |
+| Windows | verified replay files `experiments/e1_window_size/e1b/results/replay/*_bs1500.npz` (read only) |
 | Datasets | {len(datasets)}: {", ".join(datasets)} |
 | Seeds | {", ".join(map(str, seeds))} |
 | Batch size | 1500 |
@@ -149,13 +149,13 @@ From the repo root, in Git Bash, in this order:
 
 ### Step 1: harness check (embeddings as the feature, model_leeching seed 42)
 
-Source: `e1b/length_results/harness_check.json`.
+Source: `e1b/results/length_results/harness_check.json`.
 
 {md_table(["Field", "Value"], harness_rows)}
 
 ### Step 3: summary (mean ± population std over seeds, %)
 
-Source: `experiments/e1_window_size/e1b/length_summary.csv` (also has per-seed flagged counts and the
+Source: `experiments/e1_window_size/e1b/results/length_summary.csv` (also has per-seed flagged counts and the
 "attacker windows drawn with replacement" column). FPR = held-out benign windows flagged;
 TPRx = mixed windows with x% attackers; TPR100 = pure attacker windows.
 
@@ -163,7 +163,7 @@ TPRx = mixed windows with x% attackers; TPR100 = pure attacker windows.
 
 ### Step 4: flags
 
-Source: `experiments/e1_window_size/e1b/length_flags.csv`. A TPR flag means L mean >= MMD mean - 10
+Source: `experiments/e1_window_size/e1b/results/length_flags.csv`. A TPR flag means L mean >= MMD mean - 10
 percentage points (Value = L mean, Reference = MMD mean). "FPR mean > 5%" uses the 3-seed mean;
 "FPR seed s > 5%" lists single seeds. Counts are compared as exact fractions.
 
@@ -171,15 +171,15 @@ percentage points (Value = L mean, Reference = MMD mean). "FPR mean > 5%" uses t
 
 ### Step 5: query length per dataset and pool
 
-Source: `experiments/e1_window_size/e1b/length_stats.csv`. All usable queries of each pool file
+Source: `experiments/e1_window_size/e1b/results/length_stats.csv`. All usable queries of each pool file
 (same filtering as the paper), not only the sampled windows.
 
 {md_table(["Dataset", "Pool", "Queries", "Mean chars", "Median", "p5", "p95", "> 512 tokens", "% > 512 tokens"], stats_rows)}
 
 ### Per-run thresholds
 
-Source: `e1b/length_results/<run>.json`. Per-window scores and decisions:
-`e1b/length_results/<run>_L1.csv` and `<run>_L2.csv`.
+Source: `e1b/results/length_results/<run>.json`. Per-window scores and decisions:
+`e1b/results/length_results/<run>_L1.csv` and `<run>_L2.csv`.
 
 {md_table(["Dataset", "Seed", "L1 bandwidth (chars)", "L1 threshold", "L2 threshold (chars)", "Seconds"], per_run)}
 
@@ -190,7 +190,7 @@ Source: `e1b/length_results/<run>.json`. Per-window scores and decisions:
 ## Anomalies and warnings
 
 Draws WITH replacement (paper rule: replace when the pool is smaller than the draw), from
-`e1b/length_results/<run>.json`:
+`e1b/results/length_results/<run>.json`:
 
 {md_table(["Dataset", "Seed", "Draws with replacement"], repl_rows) if repl_rows else "None."}
 
@@ -215,13 +215,13 @@ larger than the attacker pool.
     ["experiments/e1_window_size/e1b/feature_swap.py", "scoring loop with swappable feature/statistic (code)"],
     ["experiments/e1_window_size/e1b/run_length.py", "steps harness/run/summary/stats (code)"],
     ["experiments/e1_window_size/e1b/write_report_stage2.py", "this report's generator (code)"],
-    ["experiments/e1_window_size/e1b/length_results/harness_check.json", "step 1"],
-    [f"experiments/e1_window_size/e1b/length_results/<run>.json ({len(infos)} files)", "per-run thresholds, counts, replacement"],
-    [f"experiments/e1_window_size/e1b/length_results/<run>_L1.csv, <run>_L2.csv ({2 * len(infos)} files)", "per-window scores and decisions"],
-    ["experiments/e1_window_size/e1b/length_results/timing_*.json, *_stdout.txt", "timings and terminal output"],
-    ["experiments/e1_window_size/e1b/length_summary.csv", "step 3"],
-    ["experiments/e1_window_size/e1b/length_flags.csv", "step 4"],
-    ["experiments/e1_window_size/e1b/length_stats.csv", "step 5"],
+    ["experiments/e1_window_size/e1b/results/length_results/harness_check.json", "step 1"],
+    [f"experiments/e1_window_size/e1b/results/length_results/<run>.json ({len(infos)} files)", "per-run thresholds, counts, replacement"],
+    [f"experiments/e1_window_size/e1b/results/length_results/<run>_L1.csv, <run>_L2.csv ({2 * len(infos)} files)", "per-window scores and decisions"],
+    ["experiments/e1_window_size/e1b/results/length_results/timing_*.json, *_stdout.txt", "timings and terminal output"],
+    ["experiments/e1_window_size/e1b/results/length_summary.csv", "step 3"],
+    ["experiments/e1_window_size/e1b/results/length_flags.csv", "step 4"],
+    ["experiments/e1_window_size/e1b/results/length_stats.csv", "step 5"],
 ])}
 
 ## Runtime

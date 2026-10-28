@@ -1,7 +1,7 @@
 """Write the E1b stage 1 report from the files written by verify.py.
 
-Every number in the tables is read from e1b/verify/*.json, e1b/verify/summary.csv,
-e1b/replay/*.npz, the paper runs' metadata.json/batch_scores.csv, or the stdout logs.
+Every number in the tables is read from e1b/results/verify/*.json, e1b/results/verify/summary.csv,
+e1b/results/replay/*.npz, the paper runs' metadata.json/batch_scores.csv, or the stdout logs.
 Usage (repo root): python experiments/e1_window_size/e1b/write_report.py --machine owner-rtx5060
 """
 
@@ -23,8 +23,9 @@ import torch
 ROOT = Path(__file__).resolve().parents[3]
 E1 = ROOT / "experiments" / "e1_window_size"
 E1B = E1 / "e1b"
-VERIFY = E1B / "verify"
-REPLAY = E1B / "replay"
+RES = E1B / "results"
+VERIFY = RES / "verify"
+REPLAY = RES / "replay"
 RUNS = E1 / "results" / "outputs" / "mmd"
 SUB = ROOT / "third_party" / "mmd-llm-mea-detection"
 
@@ -157,7 +158,7 @@ def step3_section(r: dict) -> str:
         ["Median bandwidth", r["stored_median_bandwidth"], r["replay_median_bandwidth"],
          fmt(abs(r["stored_median_bandwidth"] - r["replay_median_bandwidth"]))],
     ])
-    out += (f"\n\nSource: `experiments/e1_window_size/e1b/verify/{r['run']}.json` and "
+    out += (f"\n\nSource: `experiments/e1_window_size/e1b/results/verify/{r['run']}.json` and "
             f"`{r['run']}_windows.csv`; stored values from "
             f"`experiments/e1_window_size/results/outputs/mmd/{r['run']}/`. "
             f"Recomputed on `{r['device']}` in `{r['dtype']}`; the paper run used `{r['paper_run_device']}`.")
@@ -223,7 +224,7 @@ def main() -> None:
     results = load_results()
     by_run = {r["run"]: r for r in results}
     first = by_run["model_leeching_seed42_bs1500"]
-    step3_log = (E1B / "step3_stdout.txt").read_text(encoding="utf-8").strip()
+    step3_log = (RES / "logs" / "step3_stdout.txt").read_text(encoding="utf-8").strip()
     replay_files = sorted(REPLAY.glob("*.npz"))
     replay_mb = sum(f.stat().st_size for f in replay_files) / 1e6
     summary_rows = [[r["dataset"], r["seed"], r["windows_compared"], fmt(r["max_abs_diff"]),
@@ -256,14 +257,14 @@ def main() -> None:
                  ["experiments/e1_window_size/e1b/mmd_copy.py", "code (copied paper maths, MIT notice)"],
                  ["experiments/e1_window_size/e1b/verify.py", "code"],
                  ["experiments/e1_window_size/e1b/write_report.py", "code"],
-                 ["experiments/e1_window_size/e1b/step3_stdout.txt", "Step 3 terminal output"],
-                 ["experiments/e1_window_size/e1b/step4_stdout.txt", "Step 4 terminal output"],
-                 ["experiments/e1_window_size/e1b/verify/summary.csv", "one row per run"],
-                 [f"experiments/e1_window_size/e1b/verify/<run>.json ({len(results)} files)", "per-run checks"],
-                 [f"experiments/e1_window_size/e1b/verify/<run>_windows.csv ({len(results)} files)", "per-window scores"],
-                 [f"experiments/e1_window_size/e1b/replay/<run>.npz ({len(replay_files)} files, "
+                 ["experiments/e1_window_size/e1b/results/logs/step3_stdout.txt", "Step 3 terminal output"],
+                 ["experiments/e1_window_size/e1b/results/logs/step4_stdout.txt", "Step 4 terminal output"],
+                 ["experiments/e1_window_size/e1b/results/verify/summary.csv", "one row per run"],
+                 [f"experiments/e1_window_size/e1b/results/verify/<run>.json ({len(results)} files)", "per-run checks"],
+                 [f"experiments/e1_window_size/e1b/results/verify/<run>_windows.csv ({len(results)} files)", "per-window scores"],
+                 [f"experiments/e1_window_size/e1b/results/replay/<run>.npz ({len(replay_files)} files, "
                   f"{replay_mb:.0f} MB total, gitignored)", "replayed indices"],
-                 [".gitignore", "added `experiments/e1_window_size/e1b/replay/`"]]
+                 [".gitignore", "added `experiments/e1_window_size/e1b/results/replay/`"]]
 
     total_s = sum(r["total_seconds"] for r in results)
     report = f"""# E1b stage 1: RNG replay of the paper's MMD windows
@@ -312,7 +313,7 @@ From the repo root, in Git Bash:
 
 ### Step 3: model_leeching, seed 42, bs 1500
 
-Terminal output (`experiments/e1_window_size/e1b/step3_stdout.txt`):
+Terminal output (`experiments/e1_window_size/e1b/results/logs/step3_stdout.txt`):
 
 ```
 {step3_log}
@@ -322,7 +323,7 @@ Terminal output (`experiments/e1_window_size/e1b/step3_stdout.txt`):
 
 ### Step 4: all bs-1500 MMD runs with `batch_scores.csv`
 
-Source: `experiments/e1_window_size/e1b/verify/summary.csv` and `verify/<run>.json`.
+Source: `experiments/e1_window_size/e1b/results/verify/summary.csv` and `verify/<run>.json`.
 
 {md_table(["Dataset", "Seed", "Windows", "Max abs diff", "Threshold match", "Threshold abs diff",
            "Decisions identical", "Rates identical", "Result", "Seconds"], summary_rows)}
@@ -333,7 +334,7 @@ Source: `experiments/e1_window_size/e1b/verify/summary.csv` and `verify/<run>.js
 
 ## Anomalies and warnings
 
-Draws WITH replacement (from the replay sizes in `e1b/replay/<run>.npz`):
+Draws WITH replacement (from the replay sizes in `e1b/results/replay/<run>.npz`):
 
 {md_table(["Dataset", "Seed", "Draws with replacement"], repl) if repl else "None at bs 1500."}
 
@@ -375,7 +376,7 @@ The tables above are from the re-run. Step 4 recomputed `model_leeching` seed 42
 | Stage | Wall clock |
 |---|---|
 | Step 3 (1 run) | {first_step3_seconds(step3_log)} s (from `step3_stdout.txt`) |
-| Step 4 (all runs, from `time`) | {runtime_from_stdout(E1B / "step4_stdout.txt")} |
+| Step 4 (all runs, from `time`) | {runtime_from_stdout(RES / "logs" / "step4_stdout.txt")} |
 | Step 4 (sum of per-run seconds in summary.csv) | {total_s:.1f} s |
 
 ## Notes for review

@@ -1,9 +1,9 @@
 """E1b: readable conclusion of stages 1, 1b and 2 (window 1500).
 
-Reads the files written by verify.py, negative_controls.py and run_length.py:
+Reads the files written by verify.py, negative_controls.py and run_length.py (in e1b/results/):
   verify/*_bs1500.json, negative_controls/*.json, length_results/harness_check.json,
   length_summary.csv, length_stats.csv
-and writes e1b/CONCLUSION.md. Every number in it is computed here.
+and writes e1b/E1B_CONCLUSION.md. Every number in it is computed here.
 
 "Length matches MMD" on a metric = the best length detector whose mean FPR is <= 5% has a mean
 TPR within GAP_PP points of MMD (or above it). Means come from length_summary.csv, which
@@ -19,7 +19,8 @@ import math
 from pathlib import Path
 
 E1B = Path(__file__).resolve().parent
-OUT_MD = E1B / "CONCLUSION.md"
+RES = E1B / "results"
+OUT_MD = E1B / "E1B_CONCLUSION.md"
 LENGTH = ["L1", "L2"]
 TPRS = ["TPR5", "TPR10"]   # the diluted settings where MMD and length differ; TPR25+ is ~100 for all
 GAP_PP = 10                # same margin as the stage 2 flags
@@ -42,7 +43,7 @@ def table(header: list[str], rows: list[list[str]]) -> list[str]:
 def load_summary() -> dict:
     """{dataset: {method: row}} with numeric means and stds."""
     out: dict = {}
-    with (E1B / "length_summary.csv").open(encoding="utf-8") as f:
+    with (RES / "length_summary.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             for k in list(r):
                 if k.endswith("_mean") or k.endswith("_std"):
@@ -54,22 +55,22 @@ def load_summary() -> dict:
 def load_stats() -> dict:
     """{dataset: {pool: row}} from length_stats.csv."""
     out: dict = {}
-    with (E1B / "length_stats.csv").open(encoding="utf-8") as f:
+    with (RES / "length_stats.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
             out.setdefault(r["dataset"], {})[r["pool"]] = r
     return out
 
 
 def replay_section(lines: list[str]) -> None:
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((E1B / "verify").glob("*_bs1500.json"))]
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RES / "verify").glob("*_bs1500.json"))]
     passed = sum(r["passed"] for r in runs)
     max_diff = max(r["max_abs_diff"] for r in runs)
     max_thr = max(r["threshold_abs_diff"] for r in runs)
     ctl = {p.stem: json.loads(p.read_text(encoding="utf-8"))
-           for p in (E1B / "negative_controls").glob("control_*.json")}
+           for p in (RES / "negative_controls").glob("control_*.json")}
     a, b = ctl["control_A_wrong_seed"], ctl["control_B_skip_mixed_permutation"]
     b_mixed = [v["max_abs_diff"] for k, v in b["splits"].items() if k.startswith("mixed")]
-    harness = json.loads((E1B / "length_results" / "harness_check.json").read_text(encoding="utf-8"))
+    harness = json.loads((RES / "length_results" / "harness_check.json").read_text(encoding="utf-8"))
 
     lines += ["## 1. Can we trust the replayed windows? Yes", "",
               f"- **Stage 1, replay:** {passed}/{len(runs)} runs reproduce the paper's stored "

@@ -1,4 +1,4 @@
-"""Write the E1b stage 1b (negative controls) report from e1b/negative_controls/*.
+"""Write the E1b stage 1b (negative controls) report from e1b/results/negative_controls/*.
 
 Line numbers in the code-evidence section are found by searching verify.py, so they stay
 correct if the file changes. Every number comes from the JSON/text files of the run.
@@ -13,9 +13,9 @@ import json
 import re
 from pathlib import Path
 
-from write_report import E1, E1B, ROOT, fmt, md_table, stamp
+from write_report import E1, E1B, RES, ROOT, fmt, md_table, stamp
 
-OUT = E1B / "negative_controls"
+OUT = RES / "negative_controls"
 VERIFY_PY = E1B / "verify.py"
 
 # (label, exact text of the line in verify.py) for the code-evidence table.
@@ -99,7 +99,7 @@ def main() -> None:
          "PASS" if b["matches_expected"] else "FAIL"],
         ["Default verify.py: passed", "yes", yes(d["passed"]), "PASS" if d["passed"] else "FAIL"],
         ["Default verify.py: max abs diff", "0", fmt(d["max_abs_diff"]), "PASS" if d["max_abs_diff"] == 0 else "FAIL"],
-        ["Default replay identical to stage 1 `e1b/replay` file", "yes", yes(d["replay_identical_to_stage1_file"]),
+        ["Default replay identical to stage 1 `e1b/results/replay` file", "yes", yes(d["replay_identical_to_stage1_file"]),
          "PASS" if d["replay_identical_to_stage1_file"] else "FAIL"],
         ["Stage 1 replay file unchanged (sha256 and mtime)", "yes",
          yes(s["stage1_replay_file_before"] == s["stage1_replay_file_after"]),
@@ -151,7 +151,7 @@ From the repo root, in Git Bash:
 
 ## Results
 
-Terminal output (`experiments/e1_window_size/e1b/negative_controls/run_stdout.txt`):
+Terminal output (`experiments/e1_window_size/e1b/results/negative_controls/run_stdout.txt`):
 
 ```
 {stdout}
@@ -159,7 +159,7 @@ Terminal output (`experiments/e1_window_size/e1b/negative_controls/run_stdout.tx
 
 ### Control A: wrong seed ({a['replay_seed']} instead of 42)
 
-Source: `e1b/negative_controls/control_A_wrong_seed.json`.
+Source: `e1b/results/negative_controls/control_A_wrong_seed.json`.
 
 {split_table(a)}
 
@@ -167,7 +167,7 @@ Matches the expected pattern (large diffs in every split): **{yes(a['matches_exp
 
 ### Control B: correct replay without the mixed-window `rng.permutation`
 
-Source: `e1b/negative_controls/control_B_skip_mixed_permutation.json`.
+Source: `e1b/results/negative_controls/control_B_skip_mixed_permutation.json`.
 
 {split_table(b)}
 
@@ -180,7 +180,7 @@ Matches the expected pattern (heldout_benign and attacker diff 0, all mixed spli
 
 ### 4. Default verify after the controls
 
-Source: `e1b/negative_controls/default_check/{a['run']}.json` and `default_check_stdout.txt`.
+Source: `e1b/results/negative_controls/default_check/{a['run']}.json` and `default_check_stdout.txt`.
 
 {md_table(["Field", "Value"], [["Exit code", d["exit_code"]], ["Passed", yes(d["passed"])],
                                ["Max abs diff", fmt(d["max_abs_diff"])],
@@ -205,9 +205,9 @@ Source: `e1b/negative_controls/default_check/{a['run']}.json` and `default_check
 ## Deviations from the plan or from the paper's protocol
 
 - `replay.py` gained a test-only argument `skip_mixed_permutation` (default `False`).
-- `verify.py` gained `--out-dir` and `--replay-dir` (defaults unchanged: `e1b/verify`,
-  `e1b/replay`). The default check used them so that it wrote to a temp folder and to
-  `e1b/negative_controls/default_check/`, not over the stage 1 files. The scoring code path is the
+- `verify.py` gained `--out-dir` and `--replay-dir` (defaults unchanged: `e1b/results/verify`,
+  `e1b/results/replay`). The default check used them so that it wrote to a temp folder and to
+  `e1b/results/negative_controls/default_check/`, not over the stage 1 files. The scoring code path is the
   default one.
 
 ## Output files
@@ -217,14 +217,14 @@ Source: `e1b/negative_controls/default_check/{a['run']}.json` and `default_check
     ["experiments/e1_window_size/e1b/write_report_stage1b.py", "this report's generator (code)"],
     ["experiments/e1_window_size/e1b/replay.py", "modified: test-only flag"],
     ["experiments/e1_window_size/e1b/verify.py", "modified: --out-dir, --replay-dir"],
-    ["experiments/e1_window_size/e1b/negative_controls/control_A_wrong_seed.json", "control A results"],
-    ["experiments/e1_window_size/e1b/negative_controls/control_A_wrong_seed_windows.csv", "control A per window"],
-    ["experiments/e1_window_size/e1b/negative_controls/control_B_skip_mixed_permutation.json", "control B results"],
-    ["experiments/e1_window_size/e1b/negative_controls/control_B_skip_mixed_permutation_windows.csv", "control B per window"],
-    ["experiments/e1_window_size/e1b/negative_controls/default_check/", "default verify outputs (json, windows csv, summary.csv)"],
-    ["experiments/e1_window_size/e1b/negative_controls/default_check_stdout.txt", "default verify terminal output"],
-    ["experiments/e1_window_size/e1b/negative_controls/summary.json", "default check, temp folder, file hashes, timing"],
-    ["experiments/e1_window_size/e1b/negative_controls/run_stdout.txt", "terminal output of the run"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/control_A_wrong_seed.json", "control A results"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/control_A_wrong_seed_windows.csv", "control A per window"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/control_B_skip_mixed_permutation.json", "control B results"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/control_B_skip_mixed_permutation_windows.csv", "control B per window"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/default_check/", "default verify outputs (json, windows csv, summary.csv)"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/default_check_stdout.txt", "default verify terminal output"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/summary.json", "default check, temp folder, file hashes, timing"],
+    ["experiments/e1_window_size/e1b/results/negative_controls/run_stdout.txt", "terminal output of the run"],
     [f"{s['temp_folder']} ({', '.join(s['temp_files_written'])})", "temporary replay files, deleted"],
 ])}
 

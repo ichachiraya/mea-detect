@@ -5,7 +5,7 @@ results/step0_runs.csv / step0_means.csv (written by compare_step0.py), and writ
   results/e1_summary.csv - one row per (method, dataset, batch size): mean and POPULATION std
                            (ddof=0, like the paper) over the seeds, per metric, plus the real
                            attacker share in each mixed window.
-  CONCLUSION.md          - the conclusion text; every number in it is computed here.
+  E1_CONCLUSION.md       - the conclusion text; every number in it is computed here.
 
 Rates are counted, not compared as floats: rate = flagged windows / windows * 100.
 Metrics as in compare_step0.py: FPR = heldout_benign, TPR x% = mixed_0.xx, TPR 100% = attacker.
@@ -24,7 +24,7 @@ from pathlib import Path
 E1 = Path(__file__).resolve().parent
 RESULTS = E1 / "results"
 OUT_CSV = RESULTS / "e1_summary.csv"
-OUT_MD = E1 / "CONCLUSION.md"
+OUT_MD = E1 / "E1_CONCLUSION.md"
 
 METHODS = {"mmd": "MMD", "mahalanobis": "Mahalanobis"}
 SPLITS = {"fpr": "heldout_benign", "tpr_5": "mixed_0.05", "tpr_10": "mixed_0.1",
