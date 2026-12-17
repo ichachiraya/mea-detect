@@ -4,13 +4,13 @@ Query_efficent_med,Mahalanobis,50 100 200 500 1000 1500,,none
 Query_efficent_med,PRADA,50 100 200 500 1000 1500,,none
 Query_efficent_med,SEAT,50 100 200 500 1000 1500,,none
 Query_efficent_med,PseudoEnergy,50 100 200 500 1000 1500,,none
-Query_efficent_med,DATE,1500,,none
+Query_efficent_med,DATE,50 1500,,none
 model_leeching,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 model_leeching,Mahalanobis,50 100 200 500 1000 1500,,none
 model_leeching,PRADA,50 100 200 500 1000 1500,,none
 model_leeching,SEAT,50 100 200 500 1000 1500,,none
 model_leeching,PseudoEnergy,50 100 200 500 1000 1500,1500,1500
-model_leeching,DATE,1500,,none
+model_leeching,DATE,50 1500,,none
 Meaeq_HATESPEECH,MMD,50 100 200 500 1000 1500,1000 1500,1000
 Meaeq_HATESPEECH,Mahalanobis,50 100 200 500 1000 1500,500 1500,500
 Meaeq_HATESPEECH,PRADA,50 100 200 500 1000 1500,,none
@@ -22,19 +22,19 @@ Meaeq_AGNEWS,Mahalanobis,50 100 200 500 1000 1500,1500,1500
 Meaeq_AGNEWS,PRADA,50 100 200 500 1000 1500,,none
 Meaeq_AGNEWS,SEAT,50 100 200 500 1000 1500,,none
 Meaeq_AGNEWS,PseudoEnergy,50 100 200 500 1000 1500,,none
-Meaeq_AGNEWS,DATE,1500,,none
+Meaeq_AGNEWS,DATE,50 1500,,none
 Meaeq_SST-2,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 Meaeq_SST-2,Mahalanobis,50 100 200 500 1000 1500,200 500 1500,200
 Meaeq_SST-2,PRADA,50 100 200 500 1000 1500,,none
 Meaeq_SST-2,SEAT,50 100 200 500 1000 1500,,none
 Meaeq_SST-2,PseudoEnergy,50 100 200 500 1000 1500,,none
-Meaeq_SST-2,DATE,1500,,none
+Meaeq_SST-2,DATE,50 1500,,none
 Meaeq_IMDB,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 Meaeq_IMDB,Mahalanobis,50 100 200 500 1000 1500,,none
 Meaeq_IMDB,PRADA,50 100 200 500 1000 1500,200 1500,200
 Meaeq_IMDB,SEAT,50 100 200 500 1000 1500,,none
 Meaeq_IMDB,PseudoEnergy,50 100 200 500 1000 1500,,none
-Meaeq_IMDB,DATE,1500,,none
+Meaeq_IMDB,DATE,50 1500,,none
 ME_BERT_sst2_random,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 ME_BERT_sst2_random,Mahalanobis,50 100 200 500 1000 1500,200 500 1000 1500,200
 ME_BERT_sst2_random,PRADA,50 100 200 500 1000 1500,,none
@@ -52,25 +52,25 @@ ME_BERT_squad_random,Mahalanobis,50 100 200 500 1000 1500,,none
 ME_BERT_squad_random,PRADA,50 100 200 500 1000 1500,,none
 ME_BERT_squad_random,SEAT,50 100 200 500 1000 1500,,none
 ME_BERT_squad_random,PseudoEnergy,50 100 200 500 1000 1500,,none
-ME_BERT_squad_random,DATE,1500,,none
+ME_BERT_squad_random,DATE,50 1500,,none
 ME_BERT_squad_wiki,MMD,50 100 200 500 1000 1500,,none
 ME_BERT_squad_wiki,Mahalanobis,50 100 200 500 1000 1500,,none
 ME_BERT_squad_wiki,PRADA,50 100 200 500 1000 1500,,none
 ME_BERT_squad_wiki,SEAT,50 100 200 500 1000 1500,,none
 ME_BERT_squad_wiki,PseudoEnergy,50 100 200 500 1000 1500,,none
-ME_BERT_squad_wiki,DATE,1500,,none
+ME_BERT_squad_wiki,DATE,50 1500,,none
 ME_BERT_boolq_random,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 ME_BERT_boolq_random,Mahalanobis,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_random,PRADA,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_random,SEAT,50 100 200 500 1000 1500,1500,1500
 ME_BERT_boolq_random,PseudoEnergy,50 100 200 500 1000 1500,,none
-ME_BERT_boolq_random,DATE,1500,,none
+ME_BERT_boolq_random,DATE,50 1500,,none
 ME_BERT_boolq_wiki,MMD,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_wiki,Mahalanobis,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_wiki,PRADA,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_wiki,SEAT,50 100 200 500 1000 1500,,none
 ME_BERT_boolq_wiki,PseudoEnergy,50 100 200 500 1000 1500,,none
-ME_BERT_boolq_wiki,DATE,1500,,none
+ME_BERT_boolq_wiki,DATE,50 1500,,none
 ME_BERT_mnli_random,MMD,50 100 200 500 1000 1500,500 1000 1500,500
 ME_BERT_mnli_random,Mahalanobis,50 100 200 500 1000 1500,1500,1500
 ME_BERT_mnli_random,PRADA,50 100 200 500 1000 1500,,none

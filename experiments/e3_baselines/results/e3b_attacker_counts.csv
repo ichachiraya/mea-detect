@@ -123,3 +123,7 @@ DATE,1500,mixed_0.05,5.0,75,5,True
 DATE,1500,mixed_0.1,10.0,150,10,True
 DATE,1500,mixed_0.25,25.0,375,25,True
 DATE,1500,mixed_0.5,50.0,750,50,True
+DATE,50,mixed_0.05,5.0,2,4,False
+DATE,50,mixed_0.1,10.0,5,10,True
+DATE,50,mixed_0.25,25.0,12,24,False
+DATE,50,mixed_0.5,50.0,25,50,True
