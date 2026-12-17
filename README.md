@@ -22,6 +22,8 @@ mea-detect/
 │   ├── e0_reproduce/                    # reproduce the paper's results
 │   ├── e1_window_size/
 │   ├── e2_streaming/
+│   ├── e3_characteristics/              # E3a attacker-query characteristics + E3_REPORT.md
+│   ├── e3_baselines/                    # E3b all baselines across window sizes
 │   └── results/                         # CSV results and figures
 ├── system/                              # Track B: gateway system (S*)
 │   ├── guardrail/                       # LiteLLM guardrail that calls meadetect
@@ -98,5 +100,7 @@ Files land in `data/data/<dataset>/{normal,attacker}/queries.jsonl`.
   unchanged as a submodule in `third_party/`. The MMD functions in
   `experiments/e1_window_size/e1b/mmd_copy.py` are copied from its
   `MMD_detection/mmd_detector_gpu.py` and keep the MIT notice.
+  `experiments/e3_characteristics/e3a_characteristics.py` imports the submodule's
+  `Mahalanobis/mahalanobis_detector.py` at run time (read-only; nothing is copied).
 - Dataset: [ShuzeLiu11/mmd-llm-mea-detection-data](https://huggingface.co/datasets/ShuzeLiu11/mmd-llm-mea-detection-data)
   on Hugging Face. Please respect the original dataset licenses.

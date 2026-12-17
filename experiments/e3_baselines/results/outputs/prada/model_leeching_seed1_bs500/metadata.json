@@ -1,0 +1,99 @@
+{
+  "method": "batch_prada_inspired_nn_distance_shapiro",
+  "dataset": "model_leeching",
+  "data_root": "..\\..\\data\\data",
+  "normal_source": "dataset",
+  "global_normal_path": "data\\global_normal\\queries.jsonl",
+  "normal_path": "..\\..\\data\\data\\model_leeching\\normal\\queries.jsonl",
+  "attacker_path": "..\\..\\data\\data\\model_leeching\\attacker\\queries.jsonl",
+  "text_field": "query",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "device": "cuda",
+  "compute_device": "cuda",
+  "query_prefix": "",
+  "normalize_embeddings": true,
+  "batch_size": 500,
+  "null_samples": 1000,
+  "threshold_percentile": 95.0,
+  "tail": "two-sided",
+  "threshold_low_score": 0.015592975914478302,
+  "threshold_high_score": 0.060425619781017285,
+  "threshold_low_w_statistic": 0.9844070240855217,
+  "threshold_high_w_statistic": 0.9395743802189828,
+  "distance_metric": "l2",
+  "max_shapiro_samples": 5000,
+  "normal_queries": 10062,
+  "benign_pool_size": 8049,
+  "heldout_benign_size": 2013,
+  "attacker_queries": 10062,
+  "mixed_attacker_ratios": [
+    0.05,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "mixed_batches_per_ratio": 50,
+  "benign_eval_batches": 50,
+  "attacker_eval_batches": 50,
+  "seed": 1,
+  "metrics": {
+    "batches": 300,
+    "tp": 63,
+    "fp": 3,
+    "tn": 47,
+    "fn": 187,
+    "tpr": 0.252,
+    "fpr": 0.06,
+    "accuracy": 0.36666666666666664
+  },
+  "metrics_by_split": {
+    "attacker": {
+      "batches": 50,
+      "suspicious": 25,
+      "detection_rate": 0.5,
+      "mean_score": 0.061636821031570435,
+      "mean_w_statistic": 0.9383631789684296,
+      "mean_attacker_ratio": 1.0
+    },
+    "heldout_benign": {
+      "batches": 50,
+      "suspicious": 3,
+      "detection_rate": 0.06,
+      "mean_score": 0.03273298382759094,
+      "mean_w_statistic": 0.9672670161724091,
+      "mean_attacker_ratio": 0.0
+    },
+    "mixed_0.05": {
+      "batches": 50,
+      "suspicious": 2,
+      "detection_rate": 0.04,
+      "mean_score": 0.03747167348861694,
+      "mean_w_statistic": 0.9625283265113831,
+      "mean_attacker_ratio": 0.04999999999999999
+    },
+    "mixed_0.1": {
+      "batches": 50,
+      "suspicious": 8,
+      "detection_rate": 0.16,
+      "mean_score": 0.050276013612747195,
+      "mean_w_statistic": 0.9497239863872529,
+      "mean_attacker_ratio": 0.09999999999999998
+    },
+    "mixed_0.25": {
+      "batches": 50,
+      "suspicious": 27,
+      "detection_rate": 0.54,
+      "mean_score": 0.06267303347587586,
+      "mean_w_statistic": 0.9373269665241242,
+      "mean_attacker_ratio": 0.25
+    },
+    "mixed_0.5": {
+      "batches": 50,
+      "suspicious": 1,
+      "detection_rate": 0.02,
+      "mean_score": 0.046290720701217654,
+      "mean_w_statistic": 0.9537092792987824,
+      "mean_attacker_ratio": 0.5
+    }
+  }
+}

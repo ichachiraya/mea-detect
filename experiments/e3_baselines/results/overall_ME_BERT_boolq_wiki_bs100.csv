@@ -1,0 +1,2 @@
+method,runs,benign_fpr_mean,benign_fpr_std,5pct_tpr_mean,5pct_tpr_std,10pct_tpr_mean,10pct_tpr_std,25pct_tpr_mean,25pct_tpr_std,50pct_tpr_mean,50pct_tpr_std,100pct_tpr_mean,100pct_tpr_std,avg_tpr_mean,avg_tpr_std,balanced_acc_mean,balanced_acc_std
+PseudoEnergy,3,4.666667,5.033223,7.333333,9.237604,12.666667,11.718931,3.333333,5.773503,6.666667,8.082904,0.666667,1.154701,6.133333,7.170309,50.733333,1.747379

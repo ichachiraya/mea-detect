@@ -1,0 +1,2 @@
+method,runs,benign_fpr_mean,benign_fpr_std,5pct_tpr_mean,5pct_tpr_std,10pct_tpr_mean,10pct_tpr_std,25pct_tpr_mean,25pct_tpr_std,50pct_tpr_mean,50pct_tpr_std,100pct_tpr_mean,100pct_tpr_std,avg_tpr_mean,avg_tpr_std,balanced_acc_mean,balanced_acc_std
+DATE,3,33.333333,32.083225,18.666667,18.147543,29.333333,25.716402,63.333333,38.070111,67.333333,56.580326,66.666667,57.735027,49.066667,25.406561,57.866667,23.574845

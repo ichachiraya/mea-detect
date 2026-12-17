@@ -1,0 +1,8 @@
+method,runs_at_1500,runs_compared,runs_without_stored,runs_exact_match,max_abs_diff_pp,worst_run
+MMD,42,42,0,42,0.0,ME_BERT_boolq_random seed 1
+Mahalanobis,42,42,0,42,0.0,ME_BERT_boolq_random seed 1
+PRADA,42,42,0,42,0.0,ME_BERT_boolq_random seed 1
+SEAT,42,42,0,42,0.0,ME_BERT_boolq_random seed 1
+PseudoEnergy,42,0,42,0,N/A,N/A
+CAP,0,0,0,0,N/A,N/A
+DATE,42,42,0,3,100.0,Meaeq_HATESPEECH seed 1

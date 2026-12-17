@@ -40,3 +40,9 @@ experiments/e1_window_size/results/**/batch_scores.csv
 experiments/e1_window_size/results/**/logs/
 experiments/e1_window_size/results/**/rows/
 experiments/e1_window_size/e1b/results/replay/
+
+# E3: per-window scores, raw logs and row files stay local (same policy as E1).
+experiments/e3_baselines/results/**/batch_scores.csv
+experiments/e3_baselines/results/**/logs/
+experiments/e3_baselines/results/**/rows/
+experiments/e3_characteristics/results/logs/

@@ -1,0 +1,111 @@
+{
+  "detector": "pseudo_energy",
+  "score_convention": "larger_score_is_more_suspicious",
+  "score_mode": "two_sided",
+  "dataset": "ME_BERT_squad_wiki",
+  "data_root": "..\\..\\data\\data",
+  "normal_source": "dataset",
+  "global_normal_path": "data\\global_normal\\queries.jsonl",
+  "normal_path": "..\\..\\data\\data\\ME_BERT_squad_wiki\\normal\\queries.jsonl",
+  "attacker_path": "..\\..\\data\\data\\ME_BERT_squad_wiki\\attacker\\queries.jsonl",
+  "text_field": "query",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "query_prefix": "",
+  "normalize_embeddings": true,
+  "batch_size": 1500,
+  "null_samples": 1000,
+  "threshold_percentile": 95.0,
+  "threshold": 0.9911710668583051,
+  "normal_train_ratio": 0.7,
+  "normal_calibration_ratio": 0.1,
+  "num_clusters": 5,
+  "energy_temperature": 1.0,
+  "distance_temperature": 1.0,
+  "energy_aggregation": "mean",
+  "score_center": -1.3188582976340313,
+  "score_scale": 0.043327290911274574,
+  "calibration_energy_mean": -1.3059909579496178,
+  "calibration_energy_std": 0.05872314917487087,
+  "calibration_energy_min": -1.4183613652030636,
+  "calibration_energy_max": -0.9198593371615624,
+  "kmeans_inertia": 14178.440409803721,
+  "normal_queries": 87599,
+  "benign_pool_size": 61319,
+  "benign_fit_size": 61319,
+  "benign_calibration_size": 8759,
+  "heldout_benign_size": 17521,
+  "attacker_queries": 17520,
+  "embedding_dim": 384,
+  "fit_energy_mean": -1.3051829619442374,
+  "fit_energy_std": 0.06034004555594648,
+  "fit_energy_min": -1.4331123550349927,
+  "fit_energy_max": -0.8808300160868308,
+  "null_score_mean": 0.9488946601989781,
+  "null_score_std": 0.02381610555294914,
+  "null_score_min": 0.8777659603063961,
+  "null_score_max": 1.0211515196514198,
+  "mixed_attacker_ratios": [
+    0.05,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "mixed_batches_per_ratio": 50,
+  "benign_eval_batches": 50,
+  "attacker_eval_batches": 50,
+  "seed": 42,
+  "metrics": {
+    "batches": 300,
+    "tp": 37,
+    "fp": 23,
+    "tn": 27,
+    "fn": 213,
+    "tpr": 0.148,
+    "fpr": 0.46,
+    "accuracy": 0.21333333333333335
+  },
+  "metrics_by_split": {
+    "attacker": {
+      "batches": 50,
+      "suspicious": 0,
+      "detection_rate": 0.0,
+      "mean_score": 0.858164038599842,
+      "mean_attacker_ratio": 1.0
+    },
+    "heldout_benign": {
+      "batches": 50,
+      "suspicious": 23,
+      "detection_rate": 0.46,
+      "mean_score": 0.9889341178185869,
+      "mean_attacker_ratio": 0.0
+    },
+    "mixed_0.05": {
+      "batches": 50,
+      "suspicious": 17,
+      "detection_rate": 0.34,
+      "mean_score": 0.9759559618324328,
+      "mean_attacker_ratio": 0.04999999999999999
+    },
+    "mixed_0.1": {
+      "batches": 50,
+      "suspicious": 18,
+      "detection_rate": 0.36,
+      "mean_score": 0.9797320719107089,
+      "mean_attacker_ratio": 0.09999999999999998
+    },
+    "mixed_0.25": {
+      "batches": 50,
+      "suspicious": 2,
+      "detection_rate": 0.04,
+      "mean_score": 0.955465557517997,
+      "mean_attacker_ratio": 0.25
+    },
+    "mixed_0.5": {
+      "batches": 50,
+      "suspicious": 0,
+      "detection_rate": 0.0,
+      "mean_score": 0.927694190407121,
+      "mean_attacker_ratio": 0.5
+    }
+  }
+}

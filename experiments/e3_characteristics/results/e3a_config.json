@@ -1,0 +1,28 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "query_prefix": "",
+  "normalize_embeddings": true,
+  "normal_train_ratio": 0.7,
+  "normal_calibration_ratio": 0.1,
+  "maha_ridge": 1e-06,
+  "threshold_percentile": 95.0,
+  "mmd_batch_sizes": [
+    50,
+    200,
+    1500
+  ],
+  "mmd_null_samples": 1000,
+  "mmd_reference_repeats": 20,
+  "mmd_attacker_batches": 50,
+  "mmd_bandwidth_sample_size": 2000,
+  "mmd_multi_kernel": true,
+  "mmd_reference_pool": "benign fit split (70%)",
+  "pca_max_points_per_group": 2000,
+  "pca_subsample_seed": 0,
+  "seeds": [
+    1,
+    20,
+    42
+  ],
+  "figure_seed": 42
+}

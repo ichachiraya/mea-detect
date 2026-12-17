@@ -6,3 +6,6 @@ setuptools>=64
 
 # Provides the `hf` CLI used by scripts/download_data.sh
 huggingface_hub>=0.34
+
+# E3a figures
+matplotlib>=3.8
